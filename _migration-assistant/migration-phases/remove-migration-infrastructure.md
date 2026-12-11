@@ -74,12 +74,12 @@ aws cloudformation wait stack-delete-complete --stack-name <STACK_NAME>
 
 This removes the EKS platform resources created by the solution stack.
 
-## Removing Google Kubernetes Engine deployments
+## Removing GKE deployments
 
-The GKE module creates the snapshot bucket with `force_destroy = true`, so `terraform destroy` deletes the bucket and every snapshot in it without prompting. Save any snapshots you still need before running the command.
+The Google Kubernetes Engine (GKE) module creates the snapshot bucket with `force_destroy = true`, so `terraform destroy` deletes the bucket and every snapshot in it without prompting. Save any snapshots you still need before running the command.
 {: .warning }
 
-If you used the [Google Kubernetes Engine (GKE) Terraform path]({{site.url}}{{site.baseurl}}/migration-assistant/migration-phases/deploy/deploying-to-gke/), uninstall the Helm release, delete the persistent volume claims, and then destroy the Terraform infrastructure.
+If you used the [GKE Terraform path]({{site.url}}{{site.baseurl}}/migration-assistant/migration-phases/deploy/deploying-to-gke/), uninstall the Helm release, delete the persistent volume claims, and then destroy the Terraform infrastructure.
 
 Uninstall the Helm release:
 
@@ -106,9 +106,39 @@ terraform destroy \
 
 This removes the GKE cluster, networking, and snapshot resources that Terraform created.
 
+## Removing AKS deployments
+
+`terraform destroy` deletes the storage account that the Azure Kubernetes Service (AKS) module created, including every snapshot in it. Save any snapshots you still need before running the command.
+{: .warning }
+
+If you used the [AKS Terraform path]({{site.url}}{{site.baseurl}}/migration-assistant/migration-phases/deploy/deploying-to-aks/), first delete any objects that Terraform does not manage:
+
+- If you configured virtual network peering, ask the owner of each remote network to delete their side of the peering.
+- If you installed the chart on a private cluster from a peered host, delete both sides of that peering and the private DNS link that you created.
+
+Destroy the Terraform infrastructure:
+
+```bash
+terraform destroy
+```
+{% include copy.html %}
+
+This removes the AKS cluster, networking, storage account, and any Helm release that Terraform installed. If you set `enable_azure_monitor_logs`, Azure soft-deletes the Log Analytics workspace, which remains recoverable for 14 days.
+
+If the destroy fails with `ResourceGroupDeletionBlocked` and the node resource group's activity log shows an Azure virtual machine (VM) agent rolling upgrade in progress on the node scale set, Azure started that upgrade itself. Cancel it, and then run `terraform destroy` again:
+
+```bash
+az vmss rolling-upgrade cancel \
+  --resource-group <NODE_RESOURCE_GROUP> \
+  --name <NODE_SCALE_SET>
+```
+{% include copy.html %}
+
+The node resource group is named `MC_<RESOURCE_GROUP>_<CLUSTER_NAME>_<LOCATION>`.
+
 ## Retaining snapshots and artifacts
 
-Be deliberate about removing the snapshot bucket in object storage, such as Amazon S3 or Google Cloud Storage. The default migrations bucket is often still useful for:
+Be deliberate about removing the snapshot bucket in object storage, such as Amazon S3, Google Cloud Storage, or Azure Blob Storage. The default migrations bucket is often still useful for:
 
 - Audit and rollback investigation
 - Preserving snapshots

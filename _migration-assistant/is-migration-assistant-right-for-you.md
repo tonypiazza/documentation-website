@@ -60,7 +60,7 @@ The following table lists supported source and target platforms.
 | Platform | Source | Target |
 |:---------|:-------|:-------|
 | Self-managed (on-premises) | Yes | Yes |
-| Self-managed on a cloud provider (for example, Amazon EC2 or GCP Compute Engine) | Yes | Yes |
+| Self-managed on a cloud provider (for example, Amazon EC2, GCP Compute Engine, or Azure Virtual Machines) | Yes | Yes |
 | Amazon OpenSearch Service | Yes | Yes |
 | [Amazon OpenSearch Serverless NextGen]({{site.url}}{{site.baseurl}}/migration-assistant/amazon-opensearch-serverless/) | No | Yes |
 | Other managed OpenSearch or Elasticsearch services | Yes | Yes |
@@ -72,6 +72,7 @@ Migration Assistant runs on Kubernetes and can be deployed to the following plat
 
 - Amazon EKS, the recommended production path on AWS, which includes bootstrap automation, pod identity, image copying, snapshot helpers, and Amazon CloudWatch integration.
 - Google Kubernetes Engine (GKE), the recommended production path on GCP, which includes a Terraform module for the cluster, VPC networking, Cloud Storage snapshots, and Workload Identity Federation for GKE.
+- Azure Kubernetes Service (AKS), the recommended production path on Azure, which includes a Terraform module for the cluster, virtual networking, Azure Blob Storage snapshots, and Microsoft Entra Workload ID.
 - Any other Kubernetes cluster when you self-manage your own platform (on any cloud) or you are evaluating Migration Assistant locally.
 
 The migration engine is the same in every case. The difference is how much of the surrounding platform is prepared for you.
@@ -108,7 +109,7 @@ Use this checklist to determine whether Migration Assistant is the right fit:
 
 If you answered "yes" to most of these questions, Migration Assistant is likely the right solution.
 
-If you also need the deployment tooling to prepare the cloud environment for the migration, use a managed cloud path (Amazon EKS on AWS or GKE on GCP).
+If you also need the deployment tooling to prepare the cloud environment for the migration, use a managed cloud path (Amazon EKS on AWS, GKE on GCP, or AKS on Azure).
 
 ## Assumptions and limitations
 
@@ -118,7 +119,7 @@ Migration Assistant has the following assumptions and limitations.
 
 For Elasticsearch and OpenSearch sources:
 
-- The source cluster must have the snapshot repository plugin for your object storage installed: [`repository-s3`](https://opensearch.org/docs/latest/tuning-your-cluster/availability-and-recovery/snapshots/snapshot-restore/#amazon-s3) for Amazon S3, or `repository-gcs` for Google Cloud Storage. Elasticsearch 8.0 and later bundle both plugins. Elasticsearch 7.x and earlier, and all OpenSearch versions, require installing the plugin on every source node.
+- The source cluster must have the snapshot repository plugin for your object storage installed: [`repository-s3`](https://opensearch.org/docs/latest/tuning-your-cluster/availability-and-recovery/snapshots/snapshot-restore/#amazon-s3) for Amazon S3, `repository-gcs` for Google Cloud Storage, or `repository-azure` for Azure Blob Storage. Elasticsearch 8.0 and later bundle all three plugins. Elasticsearch 7.x and earlier, and all OpenSearch versions, require installing the plugin on every source node.
 - Shards of up to **80 GiB** are supported by default. This limit can be increased to support larger shards up to the limits of your node storage. On Amazon EKS, AWS GovCloud regions are limited to 80 GiB.
 - Snapshots of indexes using `zstd` or `zstd_no_dict` codecs (OpenSearch 2.9+) are not supported---reindex using `default` or `best_compression` first.
 
@@ -139,7 +140,7 @@ Capture and Replay has the following limitations:
 The following networking requirements apply:
 
 - The Kubernetes cluster must have network connectivity to both source and target clusters.
-- The source and target clusters must allow inbound traffic from the migration cluster. On Amazon EKS, configure the source and target security groups to allow traffic from the EKS cluster security group. On GKE, configure firewall rules or private-networking connections to allow traffic from the migration cluster's IP ranges. For more information about GKE private-networking options, see [Private networking on GKE]({{site.url}}{{site.baseurl}}/migration-assistant/migration-phases/deploy/private-networking-on-gke/).
+- The source and target clusters must allow inbound traffic from the migration cluster. On Amazon EKS, configure the source and target security groups to allow traffic from the EKS cluster security group. On GKE, configure firewall rules or private-networking connections to allow traffic from the migration cluster's IP ranges. For more information about GKE private-networking options, see [Private networking on GKE]({{site.url}}{{site.baseurl}}/migration-assistant/migration-phases/deploy/private-networking-on-gke/). On AKS, configure network security rules or private networking connections to allow traffic from the migration cluster's node subnet. For more information, see [Private networking on AKS]({{site.url}}{{site.baseurl}}/migration-assistant/migration-phases/deploy/private-networking-on-aks/).
 
 ## Pre-migration checklist
 

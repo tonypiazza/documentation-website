@@ -278,4 +278,4 @@ When reporting an issue, collect the output of the following commands:
 - Source and target version numbers
 - Exact authentication mode in use
 
-When opening a [GitHub issue](https://github.com/opensearch-project/opensearch-migrations/issues), specify which deployment path you are running (Amazon EKS, GKE, or another Kubernetes platform). The deployment type affects the root cause for identity and platform issues.
+When opening a [GitHub issue](https://github.com/opensearch-project/opensearch-migrations/issues), specify which deployment path you are running (Amazon EKS, GKE, Azure Kubernetes Service (AKS), or another Kubernetes platform). The deployment type affects the root cause for identity and platform issues.

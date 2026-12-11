@@ -14,7 +14,7 @@ To run your first migration, load the schema for your version, verify connectivi
 
 Before you start, ensure that you have fulfilled the following prerequisites:
 
-- Migration Assistant is deployed on Kubernetes, Amazon EKS, or Google Kubernetes Engine (GKE).
+- Migration Assistant is deployed on Kubernetes, Amazon EKS, Google Kubernetes Engine (GKE), or Azure Kubernetes Service (AKS).
 - The source and target clusters are reachable from the cluster.
 - Snapshot storage is ready if you plan to run backfill.
 - You have created any required basic authentication secrets in the `ma` namespace.
@@ -43,6 +43,13 @@ On Google Kubernetes Engine (GKE), run the following command:
 ```bash
 gcloud container clusters get-credentials $(terraform output -raw cluster_name) \
   --region $(terraform output -raw cluster_location) --project <PROJECT_ID>
+```
+{% include copy.html %}
+
+On Azure Kubernetes Service (AKS), run the following command from the Terraform module directory:
+
+```bash
+$(terraform output -raw kubeconfig_command)
 ```
 {% include copy.html %}
 
@@ -84,7 +91,7 @@ The following table describes the fields to edit.
 | `sourceClusters.<name>.authConfig` | The authentication method: `basic` (with `secretName`) or `sigv4` (AWS Signature Version 4 with `region` and `service`). |
 | `targetClusters.<name>.endpoint` | The target cluster URL (required). |
 | `targetClusters.<name>.authConfig` | The authentication method for the target (same options as source). |
-| `sourceClusters.<name>.snapshotInfo` | The snapshot repository and snapshot configuration in object storage, such as Amazon S3 or Google Cloud Storage (required for backfill). |
+| `sourceClusters.<name>.snapshotInfo` | The snapshot repository and snapshot configuration in object storage, such as Amazon S3, Google Cloud Storage, or Azure Blob Storage (required for backfill). |
 
 The migration pattern depends on which top-level configuration sections are present in the YAML file:
 
@@ -157,7 +164,7 @@ This step applies only when the source or target cluster uses AWS Signature Vers
 The method for providing AWS credentials to the pods depends on the deployment platform:
 
 - Amazon EKS: Pod identity is configured automatically. Verify that it works from the console pod.
-- Other platforms, including other Kubernetes distributions and Google Kubernetes Engine (GKE): AWS pod identity is not provisioned automatically. Ensure that AWS credentials are available to both the console pod and the workflow executor pods. Note that GKE Workload Identity grants access to GCP services, such as Cloud Storage, but does not provide credentials for accessing AWS Signature Version 4 clusters.
+- Other platforms, including other Kubernetes distributions, GKE, and AKS: AWS pod identity is not provisioned automatically. Ensure that AWS credentials are available to both the console pod and the workflow executor pods. Note that GKE Workload Identity grants access to GCP services, such as Cloud Storage, but does not provide credentials for accessing AWS Signature Version 4 clusters. The same applies to Microsoft Entra Workload ID on AKS.
 
 To verify your AWS identity from the console pod, run the following command:
 

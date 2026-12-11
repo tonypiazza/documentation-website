@@ -15,7 +15,7 @@ Playbooks are step-by-step migration guides for specific source and target combi
 
 Before using a playbook, ensure the following prerequisites are met:
 
-- Migration Assistant is deployed on a Kubernetes platform (Amazon EKS on AWS, Google Kubernetes Engine on GCP, or any other Kubernetes cluster).
+- Migration Assistant is deployed on a Kubernetes platform (Amazon EKS on AWS, Google Kubernetes Engine on GCP, Azure Kubernetes Service on Azure, or any other Kubernetes cluster).
 - You have determined whether your migration requires planned downtime or zero downtime.
 - You have loaded the version-matched sample configuration by running `workflow configure sample --load`.
 
@@ -42,4 +42,5 @@ Deploy Migration Assistant before following a playbook. Choose the deployment pa
 
 - For AWS, see [Deploy on Amazon EKS]({{site.url}}{{site.baseurl}}/migration-assistant/migration-phases/deploy/deploy-on-amazon-eks/).
 - For GCP, see [Deploy on Google Kubernetes Engine (GKE)]({{site.url}}{{site.baseurl}}/migration-assistant/migration-phases/deploy/deploying-to-gke/).
+- For Azure, see [Deploy on Azure Kubernetes Service (AKS)]({{site.url}}{{site.baseurl}}/migration-assistant/migration-phases/deploy/deploying-to-aks/).
 - For other platforms, see [Choose your deployment]({{site.url}}{{site.baseurl}}/migration-assistant/migration-phases/deploy/).

@@ -23,7 +23,7 @@ The Migration Assistant operating model is:
 
 Migration Assistant runs on any Kubernetes distribution. Before you start, make two independent choices:
 
-- Where to deploy Migration Assistant: Choose a managed cloud platform, such as Amazon Elastic Kubernetes Service (EKS) on AWS or Google Kubernetes Engine (GKE) on GCP. Alternatively, choose another Kubernetes platform. Managed cloud deployments provide integrations for identity, container images, snapshots, and observability that are typically needed for production migrations.
+- Where to deploy Migration Assistant: Choose a managed cloud platform, such as Amazon Elastic Kubernetes Service (EKS) on AWS, Google Kubernetes Engine (GKE) on GCP, or Azure Kubernetes Service (AKS) on Azure. Alternatively, choose another Kubernetes platform. Managed cloud deployments provide integrations for identity, container images, snapshots, and observability that are typically needed for production migrations.
 - The OpenSearch target to use: Choose the target that best fits your environment, whether it is a self-managed OpenSearch cluster or a managed OpenSearch offering.
 
 Any deployment path can be used to migrate to any supported OpenSearch target.
@@ -34,7 +34,7 @@ Migration Assistant provides the following capabilities:
 - Repeatable workflows instead of one-time infrastructure choreography.
 - Low source-cluster impact, using snapshot-based backfill with [Reindex-from-Snapshot (RFS)]({{site.url}}{{site.baseurl}}/migration-assistant/migration-phases/backfill/).
 - Operational checkpoints using approval gates, logs, status views, and validation steps.
-- Practical managed cloud paths (Amazon EKS on AWS and GKE on GCP) that reduce surrounding platform work.
+- Practical managed cloud paths (Amazon EKS on AWS, GKE on GCP, and AKS on Azure) that reduce surrounding platform work.
 
 ## Getting started
 

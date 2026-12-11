@@ -128,8 +128,6 @@ Some deployments also need endpoints for AWS Security Token Service (AWS STS) or
 
 If you prefer to manage VPC endpoints using another tool, omit `--create-vpc-endpoints`. The script still copies images and uses your existing endpoints.
 
-"Stack" is ambiguous here. If you're referring to the VPC created by the CloudFormation bootstrap script, I'd name it explicitly:
-
 The bootstrap script does not provide equivalents to the `source_connectivity` and `target_connectivity` variables. To connect to the source or target over PrivateLink or VPC peering, establish those connections yourself using the VPC created by the bootstrap script.
 {: .note }
 

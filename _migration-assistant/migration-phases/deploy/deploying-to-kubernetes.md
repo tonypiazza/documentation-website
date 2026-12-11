@@ -1,32 +1,32 @@
 ---
 layout: default
 title: Deploy on other Kubernetes platforms
-nav_order: 4
+nav_order: 5
 parent: Choose your deployment
 permalink: /migration-assistant/migration-phases/deploy/deploying-to-kubernetes/
 ---
 
 # Deploy Migration Assistant on other Kubernetes platforms
 
-Use this path to run Migration Assistant on any Kubernetes platform other than the managed cloud paths that have dedicated tooling (Amazon Elastic Kubernetes Service (Amazon EKS) and Google Kubernetes Engine (GKE)). This includes self-managed clusters on any cloud (for example, your own cluster on AWS or Google Cloud Platform (GCP)), other managed Kubernetes services, self-managed platforms such as Rancher or OpenShift, and local evaluation. Unlike the managed cloud paths, this path requires you to provision the surrounding platform infrastructure yourself.
+Use this path to run Migration Assistant on any Kubernetes platform other than the managed cloud paths that have dedicated tooling (Amazon Elastic Kubernetes Service (Amazon EKS), Google Kubernetes Engine (GKE), and Azure Kubernetes Service (AKS)). This includes self-managed clusters on any cloud (for example, your own cluster on AWS, Google Cloud Platform (GCP), or Azure), other managed Kubernetes services, self-managed platforms such as Rancher or OpenShift, and local evaluation. Unlike the managed cloud paths, this path requires you to provision the surrounding platform infrastructure yourself.
 
-To use a recommended production path with dedicated tooling, see [Deploy Migration Assistant on Amazon EKS]({{site.url}}{{site.baseurl}}/migration-assistant/migration-phases/deploy/deploy-on-amazon-eks/) for AWS or [Deploy Migration Assistant on Google Kubernetes Engine]({{site.url}}{{site.baseurl}}/migration-assistant/migration-phases/deploy/deploying-to-gke/) for GCP.
+To use a recommended production path with dedicated tooling, see [Deploy Migration Assistant on Amazon EKS]({{site.url}}{{site.baseurl}}/migration-assistant/migration-phases/deploy/deploy-on-amazon-eks/) for AWS, [Deploy Migration Assistant on Google Kubernetes Engine]({{site.url}}{{site.baseurl}}/migration-assistant/migration-phases/deploy/deploying-to-gke/) for GCP, or [Deploy Migration Assistant on Azure Kubernetes Service]({{site.url}}{{site.baseurl}}/migration-assistant/migration-phases/deploy/deploying-to-aks/) for Azure.
 
 ## Recommended use cases
 
 Use this path in the following cases:
 
 - You already run a self-managed Kubernetes platform and are comfortable configuring cluster identity, storage, logging, and registry access.
-- You self-manage Kubernetes on a cloud such as AWS or GCP and prefer to configure the platform integrations yourself.
+- You self-manage Kubernetes on a cloud such as AWS, GCP, or Azure and prefer to configure the platform integrations yourself.
 - You are testing Migration Assistant locally using `minikube` or `kind`.
 
 ## Your responsibilities
 
 On this path, Migration Assistant runs the same workflow engine as every other path, but it does **not** automatically provision or configure the surrounding platform. You must supply the following components yourself:
 
-- Cluster identity for authenticated source or target clusters (for example, AWS IAM roles for a Signature Version 4 target or a GCP service account configured using Workload Identity).
+- Cluster identity for authenticated source or target clusters (for example, AWS IAM roles for a Signature Version 4 target a GCP service account configured using Workload Identity, or an Azure managed identity configured using Microsoft Entra Workload ID).
 - Image access for isolated networks, such as copying the images into your own registry.
-- Snapshot storage and the access permissions the migration pods need for reading and writing to the snapshot storage (for example, an Amazon S3 or Google Cloud Storage bucket).
+- Snapshot storage and the access permissions the migration pods need for reading and writing to the snapshot storage (for example, an Amazon S3 or Google Cloud Storage bucket or an Azure Blob Storage container).
 - Logging and metrics integration with your platform's observability stack.
 - Storage classes and node auto scaling tuned for your platform.
 

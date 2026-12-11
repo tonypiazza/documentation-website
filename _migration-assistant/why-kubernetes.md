@@ -25,7 +25,7 @@ Kubernetes serves as the platform layer that makes Migration Assistant more pred
 - Short-lived migration workers: backfill, replay, validation, and support components run as pods instead of as permanently managed services.
 - Better failure recovery: Kubernetes and Argo Workflows restart work, preserve status, and surface failures in a consistent way.
 - Clear separation of concerns: you define the migration, while the platform manages pod scheduling, service networking, logs, and resource lifecycle.
-- Portability: the same migration engine runs on any production Kubernetes platform---self-managed Kubernetes or a managed service such as Amazon EKS or Google Kubernetes Engine (GKE)---without requiring commitment to a single environment.
+- Portability: the same migration engine runs on any production Kubernetes platform---self-managed Kubernetes or a managed service such as Amazon EKS, Google Kubernetes Engine (GKE), or Azure Kubernetes Service (AKS)---without requiring commitment to a single environment.
 
 ## Why deploy infrastructure for a migration
 
@@ -69,7 +69,19 @@ On Google Cloud Platform (GCP), the Terraform module for the GKE path provides t
 
 For more information, see [Deploy on Google Kubernetes Engine (GKE)]({{site.url}}{{site.baseurl}}/migration-assistant/migration-phases/deploy/deploying-to-gke/).
 
-On both Amazon EKS and GKE, using a managed cloud path reduces time spent building supporting infrastructure and increases time available for validating the migration.
+### AKS on Azure
+
+On Azure, the Terraform module for the AKS path provides the following components:
+
+- Cluster provisioning: deploy an AKS cluster with Azure Container Networking Interface (CNI) overlay networking into a new virtual network.
+- Azure identity configuration: Microsoft Entra Workload ID is configured for the service accounts that require Azure access, so pods can be authenticated without long-lived keys.
+- Private networking options: the source, target, snapshot, logging, and control-plane legs can be made private using Azure Private Link, virtual network peering, and a private or restricted API server.
+- Snapshot helpers: the module provisions an Azure Blob Storage account and container and the role assignment required for snapshots.
+- Azure-native observability: workload logs can be sent to Azure Monitor Logs.
+
+For more information, see [Deploy on Azure Kubernetes Service (AKS)]({{site.url}}{{site.baseurl}}/migration-assistant/migration-phases/deploy/deploying-to-aks/).
+
+On Amazon EKS, GKE, and AKS, using a managed cloud path reduces time spent building supporting infrastructure and increases time available for validating the migration.
 
 ## Other Kubernetes platforms
 

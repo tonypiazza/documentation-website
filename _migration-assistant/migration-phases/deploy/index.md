@@ -32,6 +32,7 @@ The following table compares the Migration Assistant deployment paths.
 |:-----|:----------|:-------------|
 | [Deploy on Amazon Elastic Kubernetes Service (EKS)]({{site.url}}{{site.baseurl}}/migration-assistant/migration-phases/deploy/deploy-on-amazon-eks/) | You plan to run production migrations on AWS | Migration Assistant and AWS platform integrations, including cluster and VPC provisioning, pod identity, snapshot access, and Amazon CloudWatch dashboards. Choose between an AWS CloudFormation bootstrap script and Terraform for provisioning. |
 | [Deploy on Google Kubernetes Engine (GKE)]({{site.url}}{{site.baseurl}}/migration-assistant/migration-phases/deploy/deploying-to-gke/) | You plan to run production migrations on GCP | Migration Assistant and a Terraform module that provisions the GKE cluster, VPC networking, Cloud Storage snapshots, and Workload Identity Federation for GKE. |
+| [Deploy on Azure Kubernetes Service (AKS)]({{site.url}}{{site.baseurl}}/migration-assistant/migration-phases/deploy/deploying-to-aks/) | You plan to run production migrations on Azure | Migration Assistant and a Terraform module that provisions the AKS cluster, virtual networking, Azure Blob Storage snapshots, and Microsoft Entra Workload ID. |
 | [Deploy on other Kubernetes platforms]({{site.url}}{{site.baseurl}}/migration-assistant/migration-phases/deploy/deploying-to-kubernetes/) | You use another managed or self-managed Kubernetes platform, or want to evaluate Migration Assistant locally | Migration Assistant only. You provision and configure the required platform integrations yourself. |
 
 All paths use the Migration Assistant Helm chart. The difference is how much of the surrounding environment the tooling prepares for you.
@@ -51,6 +52,6 @@ Source and target cluster configuration is handled dynamically through the Workf
 
 ## Managed cloud paths
 
-When you run Migration Assistant on a managed cloud, a provider-specific deployment path provisions and configures the surrounding platform for you, reducing setup effort. For component details, see [Deploy Migration Assistant on Amazon EKS]({{site.url}}{{site.baseurl}}/migration-assistant/migration-phases/deploy/deploy-on-amazon-eks/) or [Deploy Migration Assistant on Google Kubernetes Engine]({{site.url}}{{site.baseurl}}/migration-assistant/migration-phases/deploy/deploying-to-gke/).
+When you run Migration Assistant on a managed cloud, a provider-specific deployment path provisions and configures the surrounding platform for you, reducing setup effort. For component details, see [Deploy Migration Assistant on Amazon EKS]({{site.url}}{{site.baseurl}}/migration-assistant/migration-phases/deploy/deploy-on-amazon-eks/), [Deploy Migration Assistant on Google Kubernetes Engine]({{site.url}}{{site.baseurl}}/migration-assistant/migration-phases/deploy/deploying-to-gke/), or [Deploy Migration Assistant on Azure Kubernetes Service]({{site.url}}{{site.baseurl}}/migration-assistant/migration-phases/deploy/deploying-to-aks/).
 
 {% include migration-phase-navigation.html %}

@@ -179,7 +179,7 @@ For access to GCP services such as Cloud Storage, the Terraform module binds the
 
 ## Removing the GKE infrastructure
 
-When you no longer need Migration Assistant for rollback, replay, or comparison, remove it. Do not remove it immediately after cutover. For the readiness checklist and removal steps, see [Removing migration infrastructure]({{site.url}}{{site.baseurl}}/migration-assistant/migration-phases/remove-migration-infrastructure/#removing-google-kubernetes-engine-deployments).
+When you no longer need Migration Assistant for rollback, replay, or comparison, remove it. Do not remove it immediately after cutover. For the readiness checklist and removal steps, see [Removing migration infrastructure]({{site.url}}{{site.baseurl}}/migration-assistant/migration-phases/remove-migration-infrastructure/#removing-gke-deployments).
 
 ## Next steps
 

@@ -18,7 +18,7 @@ Migration Assistant follows this operating model:
 
 Internally, workflows are executed by [Argo Workflows](https://argoproj.github.io/workflows/), but you operate Migration Assistant through the Migration Console and Workflow CLI rather than through Argo directly.
 
-The following diagram shows a typical Migration Assistant deployment. The migration architecture is consistent across Kubernetes distributions. Deployments on managed cloud platforms, such as Amazon Elastic Kubernetes Service (EKS) on AWS and Google Kubernetes Engine (GKE) on GCP, include additional provider-specific integrations for identity, networking, container images, and observability.
+The following diagram shows a typical Migration Assistant deployment. The migration architecture is consistent across Kubernetes distributions. Deployments on managed cloud platforms, such as Amazon Elastic Kubernetes Service (EKS) on AWS, Google Kubernetes Engine (GKE) on GCP, and Azure Kubernetes Service (AKS) on Azure, include additional provider-specific integrations for identity, networking, container images, and observability.
 
 ![Migration Assistant architecture]({{site.url}}{{site.baseurl}}/images/migration-assistant/k8s-architecture.svg)
 
@@ -67,7 +67,7 @@ The capture proxy relays traffic to the source cluster and simultaneously replic
 
 ### Step 3: Snapshot and backfill through Reindex-from-Snapshot
 
-After you start continuous traffic capture (or pause writes), you submit a migration workflow from the Migration Console. The workflow creates a point-in-time snapshot of the source cluster, migrates metadata (indexes, templates, aliases), and then launches Reindex-from-Snapshot (RFS) workers that read document data directly from the snapshot in object storage (such as Amazon S3 or Google Cloud Storage) and index documents into the target cluster in bulk.
+After you start continuous traffic capture (or pause writes), you submit a migration workflow from the Migration Console. The workflow creates a point-in-time snapshot of the source cluster, migrates metadata (indexes, templates, aliases), and then launches Reindex-from-Snapshot (RFS) workers that read document data directly from the snapshot in object storage (such as Amazon S3, Google Cloud Storage, or Azure Blob Storage) and index documents into the target cluster in bulk.
 
 ### Step 4: Traffic Replayer catches up the target
 
@@ -109,7 +109,7 @@ The following components make up the Migration Assistant architecture.
 RFS takes a fundamentally different approach from traditional migration tools. Instead of reading documents using the source cluster's HTTP API, it:
 
 1. Takes a **one-time snapshot** of the source cluster (the only time the source is touched)
-2. Reads the **raw Lucene segment files** directly from the snapshot in object storage (such as Amazon S3 or Google Cloud Storage)
+2. Reads the **raw Lucene segment files** directly from the snapshot in object storage (such as Amazon S3, Google Cloud Storage, or Azure Blob Storage)
 3. Extracts documents, applies transformations, and **bulk-indexes them on the target**
 
 This approach produces no ongoing source load, no version compatibility limit (works across any supported gap), parallel processing (one worker per shard), and the ability to resume where it left off (failed shards are retried without restarting).

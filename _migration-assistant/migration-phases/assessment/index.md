@@ -77,7 +77,7 @@ Most migration risk falls into the following categories:
 
 - **Application compatibility**: Queries, aggregations, index names, aliases, or field names may need to change.
 - **Metadata compatibility**: Mappings, templates, and settings may need transformations.
-- **Data movement**: Snapshots, snapshot storage access (such as Amazon S3 or Google Cloud Storage), target ingest throughput, and shard size may affect run time.
+- **Data movement**: Snapshots, snapshot storage access (such as Amazon S3, Google Cloud Storage, or Azure Blob Storage), target ingest throughput, and shard size may affect run time.
 - **Operational cutover**: You need to decide whether a write pause is acceptable or whether Capture and Replay is required.
 
 ## Decide whether you need transformations
