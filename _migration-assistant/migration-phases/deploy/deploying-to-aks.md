@@ -213,11 +213,11 @@ Backfill snapshots the source cluster to Blob Storage, so the source cluster mus
   {% include copy.html %}
 
   On an OpenSearch source, run `bin/opensearch-plugin` instead.
-- Migration Assistant registers the snapshot repository using the source cluster's `default` Azure client and does not pass the storage account. Add the storage account name and an account key to the keystore on every source node, and then restart the node or reload the secure settings:
+- Migration Assistant registers the snapshot repository using the source cluster's `default` Azure client and does not pass the storage account. Add the storage account name and an account key to the keystore on every source node, and then restart the node or reload the secure settings. The `--force` option creates the keystore if it does not exist and overwrites an existing value without prompting:
 
   ```bash
-  echo "<ACCOUNT_NAME>" | bin/elasticsearch-keystore add --stdin azure.client.default.account
-  echo "<ACCOUNT_KEY>" | bin/elasticsearch-keystore add --stdin azure.client.default.key
+  echo "<ACCOUNT_NAME>" | bin/elasticsearch-keystore add --stdin --force azure.client.default.account
+  echo "<ACCOUNT_KEY>" | bin/elasticsearch-keystore add --stdin --force azure.client.default.key
   ```
   {% include copy.html %}
 
