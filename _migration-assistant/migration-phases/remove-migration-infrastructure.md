@@ -116,7 +116,7 @@ If you used the [AKS Terraform path]({{site.url}}{{site.baseurl}}/migration-assi
 - If you configured virtual network peering, ask the owner of each remote network to delete their side of the peering.
 - If you installed the chart on a private cluster from a peered host, delete both sides of that peering and the private DNS link that you created.
 
-Destroy the Terraform infrastructure:
+From the module directory you deployed from (`opensearch-migrations/deployment/terraform/azure`), destroy the Terraform infrastructure. Terraform keeps the deployment's state in that directory:
 
 ```bash
 terraform destroy

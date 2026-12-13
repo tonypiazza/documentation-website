@@ -44,7 +44,7 @@ To keep migration traffic off the public internet, see [Private networking]({{si
 
 ## Step 1: Clone the module
 
-The module is published in the [`opensearch-migrations` repository](https://github.com/opensearch-project/opensearch-migrations) under `deployment/terraform/azure`. Clone the release tag you want to deploy, replacing `<RELEASE_TAG>` with a published version (RELEASE_PIN or later):
+The module is published in the [`opensearch-migrations` repository](https://github.com/opensearch-project/opensearch-migrations) under `deployment/terraform/azure`. Clone the release tag you want to deploy, replacing `<RELEASE_TAG>` with a published version (for example, `RELEASE_PIN`):
 
 ```bash
 git clone --branch <RELEASE_TAG> --depth 1 --single-branch \
@@ -63,14 +63,14 @@ The module installs the Helm chart from the same clone, so do not delete or move
 
 ## Step 2: Provision the infrastructure
 
-The default configuration creates a resource group, a virtual network, an AKS cluster, a storage account and container for snapshots, and the managed identity that the migration pods use:
+The default configuration creates a resource group, a virtual network, an AKS cluster, a storage account and container for snapshots, and the managed identity that the migration pods use. Replace `<SUBSCRIPTION_ID>` with your Azure subscription ID, `<LOCATION>` with your Azure region (for example, `eastus`), and `<STAGE>` with a short identifier for the deployment (for example, `dev`):
 
 ```bash
 terraform init
 terraform apply \
   -var="subscription_id=<SUBSCRIPTION_ID>" \
-  -var="location=eastus" \
-  -var="stage=dev"
+  -var="location=<LOCATION>" \
+  -var="stage=<STAGE>"
 ```
 {% include copy.html %}
 
@@ -133,10 +133,10 @@ To have Terraform install the chart using the images published to the Amazon Ela
 
 ```bash
 terraform apply \
-  -var="location=eastus" \
-  -var="stage=dev" \
+  -var="location=<LOCATION>" \
+  -var="stage=<STAGE>" \
   -var="deploy_helm=true" \
-  -var="migration_assistant_version=RELEASE_PIN"
+  -var="migration_assistant_version=<RELEASE_TAG>"
 ```
 {% include copy.html %}
 
@@ -146,20 +146,20 @@ Alternatively, leave `deploy_helm` at `false` and install the chart yourself. Fo
 
 ### Using images from Azure Container Registry
 
-To pull the Migration Assistant images from a registry that you control instead of the Amazon ECR Public Gallery, use an existing Azure Container Registry in the deployment's subscription. Build the images from the root of the clone and push them to the registry:
+To pull the Migration Assistant images from a registry that you control instead of the Amazon ECR Public Gallery, use an existing Azure Container Registry in the deployment's subscription. Build the images from the root of the clone and push them to the registry, replacing `<IMAGE_TAG>` with the tag to give the images:
 
 ```bash
 az acr login --name <REGISTRY_NAME>
-./gradlew buildImagesToRegistry -PregistryEndpoint=<REGISTRY_NAME>.azurecr.io
+./gradlew buildImagesToRegistry -PregistryEndpoint=<REGISTRY_NAME>.azurecr.io -PimageVersion=<IMAGE_TAG>
 ```
 {% include copy.html %}
 
-The images are pushed under `<REGISTRY_NAME>.azurecr.io/migrations/`. Then add the registry to the `terraform apply` command:
+The images are pushed under `<REGISTRY_NAME>.azurecr.io/migrations/`, tagged both `latest` and `<IMAGE_TAG>`. Then add the registry to the `terraform apply` command:
 
 ```bash
 terraform apply \
-  -var="location=eastus" \
-  -var="stage=dev" \
+  -var="location=<LOCATION>" \
+  -var="stage=<STAGE>" \
   -var="deploy_helm=true" \
   -var="acr_name=<REGISTRY_NAME>" \
   -var="acr_resource_group_name=<REGISTRY_RESOURCE_GROUP>" \

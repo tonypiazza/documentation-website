@@ -205,7 +205,7 @@ To install the Helm chart on a private cluster, follow these steps:
    ```
    {% include copy.html %}
 
-1. From the host, install the chart using the values that Terraform would otherwise pass. Replace the placeholders with the corresponding `terraform output` values:
+1. From the host, install the chart using the values that Terraform would otherwise pass. Replace the placeholders with the corresponding `terraform output` values, and replace `<IMAGE_TAG>` with the tag that you passed as `-PimageVersion` when you built the images:
 
    ```bash
    az aks get-credentials --resource-group <RESOURCE_GROUP> --name <CLUSTER_NAME>
